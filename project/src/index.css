@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Kufi Arabic', 'Plus Jakarta Sans', sans-serif;
+  color: #16211f;
+  background: #f7f8f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #f7f8f3; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+@layer components {
+  .glass-panel { @apply border border-white/80 bg-white/75 shadow-[0_20px_60px_rgba(22,33,31,0.07)] backdrop-blur-xl; }
+  .soft-card { @apply rounded-[28px] border border-[#e8e6dc] bg-white shadow-[0_12px_34px_rgba(22,33,31,0.06)]; }
+  .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.22em] text-[#0e7a68]; }
+  .section-title { @apply text-2xl font-extrabold leading-tight text-[#16211f] md:text-3xl; }
+  .muted { @apply text-sm leading-7 text-[#6d7772]; }
+  .button-primary { @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-[#0e7a68] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_rgba(14,122,104,0.22)] transition hover:-translate-y-0.5 hover:bg-[#096653] active:translate-y-0; }
+  .button-secondary { @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-[#deddd2] bg-white px-5 py-3 text-sm font-bold text-[#29423d] transition hover:-translate-y-0.5 hover:border-[#0e7a68] hover:text-[#0e7a68]; }
+  .tag { @apply rounded-full px-3 py-1 text-[11px] font-bold; }
+}
+
+.fade-up { animation: fade-up 0.65s ease both; }
+.float-slow { animation: float-slow 7s ease-in-out infinite; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float-slow { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: #f7f8f3; }
+::-webkit-scrollbar-thumb { background: #b8d8cf; border-radius: 999px; }
